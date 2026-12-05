@@ -1,0 +1,18 @@
+name: SundTree
+version: '${project.version}'
+main: dev.sundtree.SundTree
+api-version: '26.3'
+author: SundBox
+description: Захват ёлки - Гринч, снеговики-помощники и злые снеговики
+commands:
+  sundtree:
+    description: Управление захватом ёлки
+    usage: /sundtree help
+    aliases: [xmas, tree, stree, elka]
+permissions:
+  sundtree.admin:
+    description: Управление SundTree
+    default: op
+  sundtree.join:
+    description: Заходить на ивент
+    default: true

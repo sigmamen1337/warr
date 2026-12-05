@@ -1,0 +1,138 @@
+# ===== SundTree: захват ёлки =====
+# Всё, что меняется командами (локации, голограмма, спавн, расписание, смещения моделей),
+# хранится в data.yml. Здесь - статичные настройки. После правок: /sundtree reload
+# Цвета: &-коды и hex &#RRGGBB.
+
+# Когда начинается захват (можно менять командами /sundtree setday и /sundtree settime)
+schedule:
+  day: SUNDAY
+  time: '17:00'
+  timezone: Europe/Moscow
+  catch-up-minutes: 15      # если сервер был выключен в момент старта, но прошло не больше N минут - начать сразу
+
+max-open-minutes: 120       # через сколько минут захват завершится сам (0 = не завершать)
+bossbar-radius: 120         # кому показывать боссбар (игроки в мире ёлки в этом радиусе)
+
+# Главный босс - Гринч. health - "виртуальное" здоровье (можно 5000+, настоящее HP моба не ограничивает).
+grinch:
+  name: '&a&lГринч'
+  health: 5000
+  damage: 9
+  speed: 0.27
+  scale: 1.2                # размер хитбокса (модель подстраивается через resourcepack)
+  knockback-resistance: 0.8
+  phase2-threshold: 0.5     # когда HP ниже этой доли - появляются злые снеговики
+  ability-interval-seconds: 9
+  stink-radius: 8
+  slam-radius: 5
+  slam-damage: 7
+
+# Снеговики-помощники (появляются в начале)
+snowmen:
+  name: '&f&lСнеговик-помощник'
+  count: 6
+  spawn-radius: 6
+  health: 60
+  damage: 4
+  speed: 0.25
+  scale: 0.95
+  damage-weight: 0.25       # какая доля урона по снеговику идёт в топ урона
+
+# Злые снеговики (при HP Гринча ниже phase2-threshold)
+angry:
+  name: '&4&lЗлой снеговик'
+  count: 6                  # сколько в первой волне
+  wave-seconds: 25          # повтор волн, пока Гринч жив (0 = без повторов)
+  wave-count: 3             # сколько в каждой следующей волне
+  max-alive: 14
+  spawn-radius: 7
+  health: 120
+  damage: 8
+  speed: 0.34
+  scale: 1.05
+  damage-weight: 0.25
+
+after-kill:
+  teleport-seconds: 60      # через сколько секунд после смерти Гринча игроков телепортирует на спавн
+  teleport-radius: 150
+
+# Награды топ-3 по урону. Команды выполняются от консоли.
+# !!! Замени команду на ту, что выдаёт валюту на твоём сервере !!!
+# Плейсхолдеры: %player% %amount% %place%
+currency-name: фунтов
+reward-item:                # предмет за 1 место (item: true у места)
+  material: NETHER_STAR
+  name: '&a&lПодарок Гринча'
+  lore:
+  - '&7Награда за захват ёлки'
+rewards:
+  '1':
+    amount: 500
+    item: true
+    commands:
+    - points give %player% %amount%
+  '2':
+    amount: 300
+    item: false
+    commands:
+    - points give %player% %amount%
+  '3':
+    amount: 150
+    item: false
+    commands:
+    - points give %player% %amount%
+
+hologram:
+  enabled: true
+  line-spacing: 0.3
+  closed:
+  - '&c&l✖ Ёлка Не Захвачена... пока!'
+  - '&7До начала: &f{time}'
+  - '&fКаждое воскресенье в 17:00 по МСК'
+  open:
+  - '&a&l✔ Захват Ёлки Идёт!'
+  - '&7Гринч: &c{hp}&7/&f{max} HP'
+  - '&dСпаси ёлку от Гринча!'
+  ending:
+  - '&e&l⚠ Гринч Повержен!'
+  - '&7Ёлка спасена! Конец через &f{time}'
+
+bossbar:
+  grinch: '&a&lГринч — %hp%/%max% HP'
+  grinch-angry: '&4&lГринч в ярости! — %hp%/%max% HP'
+  teleport: '&f&lТелепорт на спавн через %time%'
+
+messages:
+  open:
+  - ''
+  - '&2&l▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
+  - '&a&l🎄 Захват Ёлки Начался!!'
+  - '&aГринч хочет украсть Рождество! Его HP: {max}'
+  - '&aТоп-3 по урону получат награды, а №1 — Подарок Гринча!'
+  - '&7Заходи: &f/sundtree join'
+  - '&2&l▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
+  - ''
+  phase2:
+  - ''
+  - '&4&l☠ Гринч в ярости! Злые снеговики атакуют!'
+  - ''
+  wave: '&c⚠ Новая волна злых снеговиков!'
+  killed:
+  - ''
+  - '&a&l🎄 &2&lГринч повержен! Ёлка спасена!'
+  - '&7Топ по урону:'
+  top-line: '&e#%place% &f%player% &7— &c%damage% урона &7— &a+%amount% %currency%'
+  no-damage: '&7Никто не нанёс урона Гринчу.'
+  teleport-soon:
+  - '&eВсе игроки у ёлки будут телепортированы на спавн через &f{time}&e.'
+  - ''
+  reward-personal: '&aТы получил &f%amount% %currency% &aза место #%place%!'
+  reward-item: '&aТы получил Подарок Гринча!'
+  closed:
+  - '&7Захват закончился. Ждём следующего!'
+  timeout:
+  - '&cВремя захвата ёлки истекло. Гринч сбежал!'
+  join-closed: '&cЗахват закрыт! Начнётся через &f{time}&c.'
+  join-ending: '&cГринч уже повержен, скоро всё закончится.'
+  no-location: '&cЛокация не выбрана! /sundtree location add <имя> и /sundtree location select <имя>'
+  no-perm: '&cНет прав.'
